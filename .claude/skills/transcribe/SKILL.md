@@ -1,11 +1,15 @@
 ---
 name: transcribe
 description: Transcribe one or more audio files via AssemblyAI using vlaud's defaults (German, speaker diarization + identification, keyterms boost from keyterms.txt, YYMMDD_ filename prefix). Invoke when the user provides audio file paths and asks for a transcript.
+arguments:
+  - name: title
+    description: Optional title for the output. The audio is copied to recordings/<title>.m4a before the pipeline auto-prefixes with YYMMDD. Slugify spaces to hyphens (e.g. "Leads sync" → "leads-sync"). If omitted, the source basename is preserved.
+    required: false
 ---
 
-# /transcribe
+# /transcribe [title]
 
-Run the AssemblyAI pipeline on one or more audio files.
+Run the AssemblyAI pipeline on one or more audio files. Optional `[title]` overrides the destination basename.
 
 ## When this fires
 
@@ -13,7 +17,10 @@ The user provides a path to an audio file (`.m4a`, `.wav`, `.mp3`, etc.) and ask
 
 ## What to do
 
-1. **Confirm the file path exists** with `ls -la "<path>"`. If it's outside the repo (`~/Downloads`, `~/Desktop`, ...), copy it to `recordings/` first using the basename the user wants (default: keep the source basename; if the user specified a name like "leads-sync-meeting", use that). Don't rename inside the script — the pipeline auto-prefixes with YYMMDD from the m4a's embedded creation date.
+1. **Confirm the file path exists** with `ls -la "<path>"`. If it's outside the repo (`~/Downloads`, `~/Desktop`, ...), copy it to `recordings/` first.
+   - If the user passed a `[title]` (e.g. `/transcribe foo.m4a leads-sync-meeting`), copy as `recordings/<title>.m4a` (slugify spaces → hyphens).
+   - Otherwise keep the source basename.
+   - Don't rename inside the script — the pipeline auto-prefixes with YYMMDD from the m4a's embedded creation date.
 
 2. **Source `.env`** to make `ASSEMBLYAI_API_KEY` available:
    ```bash
