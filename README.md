@@ -39,6 +39,17 @@ transcribe_assemblyai.py [audio ...]
   --out-dir DIR           Override output directory
 ```
 
+## Claude Code skills
+
+This repo ships a `/transcribe` slash-command for [Claude Code](https://claude.com/claude-code) (at `.claude/skills/transcribe/SKILL.md`).
+
+```
+/transcribe ~/Downloads/some-recording.m4a              # uses source basename
+/transcribe ~/Downloads/some-recording.m4a leads-sync   # copies to recordings/leads-sync.m4a, then YYMMDD-prefixes
+```
+
+The skill copies the file into `recordings/` (slugifying the optional title), invokes the pipeline with project defaults (German, diarization + identification, `keyterms.txt` boost), and reports back the output path + detected speakers.
+
 ## Self-host path
 
 If you want to run VibeVoice ASR yourself on RunPod (not recommended for most users), see `docs/runpod.md`. You'll need a Docker registry account, a RunPod balance, and a tolerance for RunPod's image-pull cold-start lottery. Read the doc before committing.
