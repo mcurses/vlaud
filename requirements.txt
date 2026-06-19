@@ -1,0 +1,10 @@
+# Daily-driver path (AssemblyAI):
+assemblyai>=0.64
+
+# RunPod self-host path (also needed for S3 staging if you go that route):
+boto3>=1.34
+
+# Local mic-to-file recorder (meeting.py — optional):
+sounddevice>=0.4.6
+soundfile>=0.12.0
+numpy

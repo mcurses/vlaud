@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local audio + transcripts (private data — don't commit)
+recordings/*
+!recordings/.gitkeep

@@ -1,0 +1,6 @@
+# One term per line. Lines starting with # are comments.
+# Used by transcribe_assemblyai.py via AssemblyAI's keyterms_prompt parameter.
+# Up to 1000 terms total, each <=50 chars.
+# Add proper nouns, product names, jargon AssemblyAI keeps mis-hearing.
+
+wianco
